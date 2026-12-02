@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "prepare": "husky"
+    "prepare": "husky",
+    "server": "json-server db.json"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -45,6 +46,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
+    "json-server": "^1.0.0-beta.15",
     "lint-staged": "^17.6.3",
     "prettier": "3.10.1",
     "typescript": "~6.0.3",
