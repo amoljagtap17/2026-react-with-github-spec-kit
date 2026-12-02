@@ -8,6 +8,16 @@
 
 **Input**: User description: "I'm building a modern blog website. I want it to look sleek, something that would stand out. Should have a landing page with Header at the top with navs and Footer at the bottom. Should be responsive. There would be a landing page displaying the featured posts, Post page which would display paginated posts along with button to create new post, and profile page displaying the User profile. There is no user authentication for now. Page content for Post and Profile page would be added later."
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: Where should posts and profile data come from in this first release? → A: An existing backend service (its address will be provided later).
+- Q: Should the current page of posts be reflected in the browser address? → A: No; the Posts page resets to the first page on refresh.
+- Q: How many featured posts should the landing page show at once? → A: Up to 6.
+- Q: Should the site offer a light/dark appearance? → A: Both, with a user toggle.
+- Q: Which header items besides Home, Posts, and Profile? → A: Only the appearance toggle.
+
 ## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Discover featured posts on the landing page (Priority: P1)
@@ -79,8 +89,8 @@ A visitor opens the Profile page to see the profile of the blog's user (for exam
 ### Edge Cases
 
 - A very long post title or summary must not break the layout (it is truncated or wrapped gracefully).
-- Posts fail to load: an error message with a way to retry is shown rather than a blank page.
-- The requested page number in pagination is out of range: the visitor is shown the nearest valid page.
+- The backend service is unreachable or slow: the affected section shows a loading state and then an error message with a way to retry rather than a blank page.
+- The visitor selects a page beyond the available range (for example, posts were removed meanwhile): the nearest valid page is shown.
 - Very narrow (320 px) and very wide (large desktop) screens: content stays readable with no horizontal scrolling.
 - A post has no image: a tasteful fallback is shown so layouts stay consistent.
 - Visitors using only a keyboard or screen reader can reach navigation, pagination, and the create button.
@@ -89,11 +99,11 @@ A visitor opens the Profile page to see the profile of the blog's user (for exam
 
 ### Functional Requirements
 
-- **FR-001**: The site MUST show a header with navigation links to Home, Posts, and Profile, and a footer, on every page.
+- **FR-001**: The site MUST show a header and a footer on every page. The header contains exactly three navigation links (Home, Posts, Profile) plus the appearance toggle; "Create new post" appears only on the Posts page.
 - **FR-002**: The site MUST visually indicate which navigation item corresponds to the current page.
 - **FR-003**: The layout MUST adapt to mobile, tablet, and desktop widths, collapsing the navigation into a compact menu on small screens.
-- **FR-004**: The landing page MUST display a featured posts section, with loading, empty, and error states.
-- **FR-005**: The Posts page MUST display posts in pages, with controls for next, previous, and specific page selection, and an indication of the current page.
+- **FR-004**: The landing page MUST display up to 6 featured posts, with loading, empty, and error states.
+- **FR-005**: The Posts page MUST display posts in pages, with controls for next, previous, and specific page selection, and an indication of the current page. The current page is not stored in the address; refreshing or revisiting the Posts page starts again at the first page.
 - **FR-006**: The Posts page MUST display a prominent "Create new post" button.
 - **FR-007**: Activating "Create new post" MUST navigate the visitor to a placeholder destination for post creation until the creation experience is delivered.
 - **FR-008**: The Profile page MUST display the user's profile information area with a placeholder state when details are unavailable.
@@ -102,6 +112,8 @@ A visitor opens the Profile page to see the profile of the blog's user (for exam
 - **FR-011**: The visual design MUST be modern and distinctive, applying a consistent look (color, typography, spacing, imagery) across all pages.
 - **FR-012**: All interactive elements MUST be operable by keyboard and have accessible names and sufficient contrast.
 - **FR-013**: Detailed Post and Profile page content is out of scope; those pages MUST be structured so content can be added later without redesigning the layout.
+- **FR-014**: Featured posts, paginated posts, and profile information MUST be retrieved from the existing backend service, and the service address MUST be configurable without changing the site's pages.
+- **FR-015**: The site MUST offer a light and a dark appearance with a visible toggle in the header; the visitor's choice MUST persist across visits, defaulting to the device's preference on first visit. Both appearances MUST satisfy FR-011 and FR-012.
 
 ### Key Entities _(include if feature involves data)_
 
@@ -117,14 +129,14 @@ A visitor opens the Profile page to see the profile of the blog's user (for exam
 - **SC-003**: All pages are fully usable, with no horizontal scrolling or overlapping content, at screen widths from 320 px to 1920 px.
 - **SC-004**: Moving between pages of posts shows new results in under 1 second under normal conditions.
 - **SC-005**: At least 90% of reviewers in a design review describe the look as modern and polished.
-- **SC-006**: All pages meet WCAG 2.1 AA expectations for contrast, keyboard operation, and labeling.
+- **SC-006**: All pages meet WCAG 2.1 AA expectations for contrast, keyboard operation, and labeling in both light and dark appearances.
 
 ## Assumptions
 
 - Visitors are anonymous; there is no sign-in, account, or permission model in this release.
-- Sample or placeholder post and profile data is acceptable until real content is added later.
+- Post and profile data comes from an existing backend service whose address is provided later; until then the pages must still render their loading, empty, and error states.
 - Featured posts are a curated subset flagged on the post itself; how they are managed is out of scope.
 - The post-creation form, post detail pages, and detailed Profile content are delivered in later features.
 - The default page size for posts is 10 per page, which can be adjusted later.
-- The site is delivered in English only; a light/dark theme toggle is out of scope.
+- The site is delivered in English only.
 - Navigation items are Home, Posts, and Profile.
