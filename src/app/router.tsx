@@ -27,13 +27,6 @@ export const router = createBrowserRouter([
               })),
           },
           {
-            path: "posts/new",
-            lazy: () =>
-              import("../pages/NewPostPage").then((m) => ({
-                Component: m.default,
-              })),
-          },
-          {
             path: "profile",
             lazy: () =>
               import("../pages/ProfilePage").then((m) => ({

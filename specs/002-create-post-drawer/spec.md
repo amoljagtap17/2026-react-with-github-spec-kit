@@ -8,6 +8,13 @@
 
 **Input**: User description: "Add functionality to create new Post from the Posts page using the 'Create new post' button. The new postdata should persist in the backend. The Create Post UI should be displayed in a Drawer on right hand side of the page. The created post should be displayed in the post list after creation. Error snackbar should be displayed in case of error else a success snackbar. The Post form should contain title input, content text area, category select control with 3 options, featured checkbox and submit button. The button should be disabled when form is in submitting state and required fields are not filled. Drawer should not close in case of error. Featured posts should be displayed on Home Page."
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: Which three categories should the "Category" select offer? → A: Technology, Design, Lifestyle
+- Q: When the drawer is closed with unsaved input, should it confirm first? → A: No; close immediately and discard the text
+
 ## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Create a post from the Posts page (Priority: P1)
@@ -104,7 +111,7 @@ A post created with "Featured" checked appears among the featured posts on the H
 - **FR-007**: After a successful save, the system MUST close the drawer, show a success snackbar, and show the new post in the post list without a manual reload.
 - **FR-008**: If saving fails, the system MUST show an error snackbar, keep the drawer open, and keep all entered values.
 - **FR-009**: Success and error snackbars MUST be non-blocking notices that disappear on their own after a short time and can also be dismissed by the user, and they MUST be visually distinguishable from each other.
-- **FR-010**: The user MUST be able to close the drawer without saving (for example with a close control or by dismissing it), and reopening it MUST show an empty form.
+- **FR-010**: The user MUST be able to close the drawer without saving (for example with a close control or by dismissing it), and reopening it MUST show an empty form. Closing MUST happen immediately and discard any unsaved input, with no confirmation prompt.
 - **FR-011**: Closing the drawer while a save is in progress MUST NOT cancel the save; its result MUST still be reported.
 - **FR-012**: Posts created with "Featured" checked MUST appear in the featured posts on the Home page (most recent first, up to the existing limit of 6). Posts created without it MUST NOT appear there.
 - **FR-013**: Newly created posts MUST be listed on the Posts page with the newest first, with the existing paging behavior (10 per page) unchanged.
@@ -116,7 +123,7 @@ A post created with "Featured" checked appears among the featured posts on the H
 ### Key Entities _(include if feature involves data)_
 
 - **Post**: A blog entry shown in lists. Existing attributes (title, summary, image, author, date, featured flag) are extended with **content** (the full body text entered by the user) and **category** (one of three options). Posts created by this feature have a title, content, category, featured flag, and creation date; the image and author are not collected by the form and are shown only when present. In lists, the content is shown as a short excerpt in place of a separately written summary.
-- **Category**: One of exactly three fixed options a post belongs to.
+- **Category**: One of exactly three fixed options a post belongs to: Technology, Design, or Lifestyle.
 
 ## Success Criteria _(mandatory)_
 
@@ -133,7 +140,7 @@ A post created with "Featured" checked appears among the featured posts on the H
 
 ## Assumptions
 
-- The three category options are not specified. Defaults are "Technology", "Design", and "Lifestyle"; they can be changed later without affecting the rest of the feature.
+- The three category options are "Technology", "Design", and "Lifestyle" (confirmed in clarification); they are kept in one place so they can be changed later without affecting the rest of the feature.
 - Category is required, so the form starts with no category selected and the user must choose one.
 - Field limits default to a title of up to 120 characters and content of up to 5,000 characters; the form prevents or flags input beyond these limits.
 - Content is plain text; formatting, images, and drafts are out of scope.

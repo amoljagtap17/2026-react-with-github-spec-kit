@@ -6,6 +6,7 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { brandGradient } from "../../theme/gradients";
+import { getCategoryLabel } from "./categories";
 import type { Post } from "./schemas";
 
 const clamp = (lines: number) => ({
@@ -30,7 +31,14 @@ function formatDate(value?: string) {
 export default function PostCard({ post }: { post: Post }) {
   const [imageFailed, setImageFailed] = useState(false);
   const date = formatDate(post.publishedAt);
-  const meta = [post.author, date].filter(Boolean).join(" · ");
+  const meta = [
+    post.author,
+    post.category && getCategoryLabel(post.category),
+    date,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const excerpt = post.summary ?? post.content;
 
   return (
     <Card
@@ -72,7 +80,7 @@ export default function PostCard({ post }: { post: Post }) {
           {post.title}
         </Typography>
         <Typography color="text.secondary" sx={clamp(3)}>
-          {post.summary}
+          {excerpt}
         </Typography>
       </CardContent>
     </Card>

@@ -22,6 +22,14 @@ The API address defaults to `http://localhost:3000`. To point the app at a diffe
 VITE_API_URL=http://localhost:3001
 ```
 
+## Creating posts
+
+The Posts page has a **Create new post** button that opens a drawer on the right with a form (title, content, category, featured). Submitting sends `POST /posts` to the backend, so new posts are written to the json-server `db.json`; the drawer closes, a success snackbar appears and the new post is shown first in the list. If the save fails, an error snackbar appears and the drawer stays open with your input. Posts marked **Featured** appear on the Home page (up to 6, newest first).
+
+The form is built from reusable controls in `src/components/form/` (`FormTextField`, `FormTextArea`, `FormSelect`, `FormCheckbox`) that read their state from the surrounding `FormProvider` with `useController`. The drawer lives in `src/features/posts/`.
+
+Note: the lazy-loaded Posts page chunk grew from about 13.7 kB to about 150 kB (about 5 kB to 48 kB gzip) because it now includes the MUI Drawer, Select and Snackbar plus `react-hook-form`; the initial bundle is unchanged.
+
 ## React Compiler
 
 The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.

@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Pagination from "@mui/material/Pagination";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
-import { useState } from "react";
+import { useEffect } from "react";
 import EmptyState from "../../components/common/EmptyState";
 import ErrorState from "../../components/common/ErrorState";
 import LoadingState from "../../components/common/LoadingState";
@@ -11,12 +11,23 @@ import { POSTS_PER_PAGE } from "./api";
 import { usePostsPage } from "./hooks";
 import PostCard from "./PostCard";
 
-export default function PostsList() {
-  const [page, setPage] = useState(1);
+type PostsListProps = {
+  page: number;
+  onPageChange: (page: number) => void;
+};
+
+export default function PostsList({ page, onPageChange }: PostsListProps) {
   const theme = useTheme();
   const compact = useMediaQuery(theme.breakpoints.down("sm"));
   const { data, isPending, isError, isPlaceholderData, refetch } =
     usePostsPage(page);
+  const lastPage = Math.max(data?.pages ?? 1, 1);
+  const outOfRange =
+    data !== undefined && !isPlaceholderData && page > lastPage;
+
+  useEffect(() => {
+    if (outOfRange) onPageChange(lastPage);
+  }, [outOfRange, lastPage, onPageChange]);
 
   if (isPending) return <LoadingState count={POSTS_PER_PAGE} />;
   if (isError) {
@@ -26,11 +37,6 @@ export default function PostsList() {
         onRetry={() => refetch()}
       />
     );
-  }
-
-  const lastPage = Math.max(data.pages, 1);
-  if (page > lastPage) {
-    setPage(lastPage);
   }
 
   if (data.posts.length === 0 && lastPage === 1) {
@@ -73,7 +79,7 @@ export default function PostsList() {
             showFirstButton
             showLastButton
             onChange={(_, value) => {
-              setPage(value);
+              onPageChange(value);
               window.scrollTo({ top: 0 });
             }}
           />

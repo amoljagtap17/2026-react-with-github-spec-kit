@@ -1,6 +1,15 @@
 {
-  "$schema": "./node_modules/json-server/schema.json",
-  "posts": [],
+  "posts": [
+    {
+      "title": "Post 1",
+      "content": "Post 1 content",
+      "category": "design",
+      "featured": true,
+      "publishedAt": "2026-12-02T17:53:26.175Z",
+      "id": "DcKm11JqqGY"
+    }
+  ],
   "comments": [],
-  "profile": {}
+  "profile": {},
+  "$schema": "./node_modules/json-server/schema.json"
 }
