@@ -126,7 +126,7 @@ A visitor opens the Profile page to see the profile of the blog's user (for exam
 
 - **SC-001**: A first-time visitor can reach any of the three main pages from the landing page in 2 clicks or taps or fewer.
 - **SC-002**: The landing page shows its main content to visitors in under 2.5 seconds on a typical mobile connection.
-- **SC-003**: All pages are fully usable, with no horizontal scrolling or overlapping content, at screen widths from 320 px to 1920 px.
+- **SC-003**: All pages are fully usable, with no horizontal scrolling or overlapping content, at screen widths from 320 px to 2560 px.
 - **SC-004**: Moving between pages of posts shows new results in under 1 second under normal conditions.
 - **SC-005**: At least 90% of reviewers in a design review describe the look as modern and polished.
 - **SC-006**: All pages meet WCAG 2.1 AA expectations for contrast, keyboard operation, and labeling in both light and dark appearances.

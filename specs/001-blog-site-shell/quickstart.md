@@ -25,7 +25,7 @@ Optional: set `VITE_API_URL` to point at another json-server (see [contract](./c
 
 ## Scenario B: Error state
 
-Stop the server, reload each page: error message and Retry appear; restart the server, click Retry: content/empty state appears.
+Restart the dev server with `VITE_API_URL=http://localhost:3999` (an unused port; leave the real json-server running) and reload each page: error message and Retry appear. Restart with the default URL and click Retry: content/empty state appears.
 
 ## Scenario C: Seeded data (temporary server, `db.json` untouched)
 
